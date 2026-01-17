@@ -34,22 +34,14 @@ pub fn run() {
             }
         };
 
-        print_chars(&guess_inp);
-        // remove last char
-        guess_inp.truncate(guess_inp.len() - 1);
-        print_chars(&guess_inp);
-
         // let guess = guess_inp.parse::<i32>().expect("kakis a fejed");
-        let guess = match guess_inp.parse::<i32>() {
+        let guess = match guess_inp.trim().parse::<i32>() {
             Ok(val) => val,
             Err(err) => {
-                // panic!("kakis a fejed: {err}")
                 println!("This is not a valid number.. {err}");
                 continue;
             }
         };
-
-        guess_inp.clear();
 
         if secret_num > guess {
             println!("secret number is higher");
