@@ -4,13 +4,14 @@ import (
 	"bufio"
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"strconv"
 )
 
 const (
 	DIAL_MIN   = 0
-	DIAL_MAX   = 100
+	DIAL_MAX   = 99
 	DIAL_START = 50
 )
 
@@ -70,14 +71,16 @@ func parseLine(line string) (int, error) {
 }
 
 func rotate(dial, rotateBy int) int {
+	rotateBy = rotateBy % DIAL_MAX
 	res := dial + rotateBy
 
 	if res > DIAL_MAX {
-		return res - DIAL_MAX
+		return DIAL_MIN + (res - DIAL_MAX - 1)
 	}
 
-	if res-DIAL_MIN < 0 {
-		return DIAL_MIN + res*-1
+	if res < DIAL_MIN {
+		dist := int(math.Abs((float64(DIAL_MIN - res))))
+		return DIAL_MAX + 1 - dist
 	}
 
 	return res
