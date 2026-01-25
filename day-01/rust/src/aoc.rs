@@ -8,7 +8,7 @@ const DIAL_MIN: i32 = 0;
 const DIAL_MAX: i32 = 99;
 const DIAL_START: i32 = 50;
 
-const DIAL_VALUES: i32 = DIAL_MAX - DIAL_MIN + 1;
+// const DIAL_VALUES: i32 = DIAL_MAX - DIAL_MIN + 1;
 
 pub fn run() {
     let file = File::open("../../input.txt").expect("could not read file"); // why does this not break into new line :(
@@ -21,7 +21,7 @@ pub fn run() {
         let line = _line.expect("err reading line");
         let rotate_by = parse_line(&line).expect("err parsing line");
 
-        let newdial = rotate_dial_real(dial, rotate_by.abs(), rotate_by);
+        let newdial = rotate_dial_rec(dial, rotate_by.abs(), rotate_by);
         println!("{dial} + {line} => {newdial}");
         dial = newdial;
 
@@ -52,24 +52,24 @@ fn parse_line(line: &str) -> Result<i32, ParseIntError> {
     Ok(num * mul)
 }
 
-fn rotate_dial(dial: i32, _rotate_by: i32) -> i32 {
-    let mut res = dial + _rotate_by;
-    res = res.rem_euclid(DIAL_VALUES);
+// fn rotate_dial(dial: i32, _rotate_by: i32) -> i32 {
+//     let mut res = dial + _rotate_by;
+//     res = res.rem_euclid(DIAL_VALUES);
 
-    // if res > DIAL_MAX {
-    //     return DIAL_MIN + (res - DIAL_MAX - 1);
-    //     // return rotate_dial(res, i)
-    // }
+//     // if res > DIAL_MAX {
+//     //     return DIAL_MIN + (res - DIAL_MAX - 1);
+//     //     // return rotate_dial(res, i)
+//     // }
 
-    // if res < DIAL_MIN {
-    //     let dist = DIAL_MIN - res;
-    //     return DIAL_MAX + 1 - dist.abs();
-    // }
+//     // if res < DIAL_MIN {
+//     //     let dist = DIAL_MIN - res;
+//     //     return DIAL_MAX + 1 - dist.abs();
+//     // }
 
-    return res;
-}
+//     return res;
+// }
 
-fn rotate_dial_real(_dial: i32, rotate_by: i32, rotate_dir: i32) -> i32 {
+fn rotate_dial_rec(_dial: i32, rotate_by: i32, rotate_dir: i32) -> i32 {
     if rotate_by == 0 {
         return _dial;
     }
@@ -82,8 +82,8 @@ fn rotate_dial_real(_dial: i32, rotate_by: i32, rotate_dir: i32) -> i32 {
 
     match rotate_dir {
         0 => return dial,
-        d if d > 0 => return rotate_dial_real(dial + 1, rotate_by - 1, 1),
-        d if d < 0 => return rotate_dial_real(dial - 1, rotate_by - 1, -1),
+        d if d > 0 => return rotate_dial_rec(dial + 1, rotate_by - 1, 1),
+        d if d < 0 => return rotate_dial_rec(dial - 1, rotate_by - 1, -1),
         _ => return dial,
     }
 }
