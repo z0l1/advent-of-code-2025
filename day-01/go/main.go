@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"errors"
 	"fmt"
-	"math"
 	"os"
 	"strconv"
 )
@@ -17,9 +16,12 @@ const (
 )
 
 func main() {
-	println(euclidean_division(1, DIAL_CNT))
-	println(euclidean_division(-56, DIAL_CNT))
-	println(euclidean_division(-1256, DIAL_CNT))
+	println(EuclideanDivision(1, DIAL_CNT))
+	println(EuclideanDivision(-56, DIAL_CNT))
+	println(EuclideanDivision(-1256, DIAL_CNT))
+
+	// println(EuclideanRemainder(1256, DIAL_CNT))
+	// println(EuclideanRemainder(-1256, DIAL_CNT))
 
 	return
 	file, err := os.Open("../input.txt")
@@ -43,7 +45,7 @@ func main() {
 			continue
 		}
 
-		newDial := rotate(dial, rot)
+		newDial := RotateDial(dial, rot)
 		fmt.Println(dial, line, "=>", newDial)
 		dial = newDial
 
@@ -56,6 +58,8 @@ func main() {
 	fmt.Println("count of zero dials: ", zeroCnt)
 	fmt.Println("lines read: ", i)
 }
+
+// utils
 
 func parseLine(line string) (int, error) {
 	if len(line) < 2 {
@@ -76,26 +80,10 @@ func parseLine(line string) (int, error) {
 	return num * mul, nil
 }
 
-func rotate(dial, rotateBy int) int {
-	rotateBy = rotateBy % DIAL_MAX
-	res := dial + rotateBy
-
-	if res > DIAL_MAX {
-		return DIAL_MIN + (res - DIAL_MAX - 1)
-	}
-
-	if res < DIAL_MIN {
-		dist := int(math.Abs((float64(DIAL_MIN - res))))
-		return DIAL_MAX + 1 - dist
-	}
-
-	return res
-}
-
 // euclidean_division
 //
 // divident = (quotient * divisor) + remainder
-func euclidean_division(divident, divisor int) (quotient, remainder int) {
+func EuclideanDivision(divident, divisor int) (quotient, remainder int) {
 	quotient = divident / divisor
 	remainder = divident % divisor
 	if remainder < 0 {
@@ -104,7 +92,8 @@ func euclidean_division(divident, divisor int) (quotient, remainder int) {
 	return
 }
 
-func euclidean_remainder(divident, divisor int) int {
-	q, r := euclidean_division(divident, divisor)
-	return q + r
+func RotateDial(dial, move_by int) int {
+	_, rem := EuclideanDivision(dial+move_by, DIAL_CNT)
+	fmt.Printf("%d + %d = %d\n", dial, move_by, rem)
+	return rem
 }

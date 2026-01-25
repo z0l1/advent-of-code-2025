@@ -52,40 +52,35 @@ fn parse_line(line: &str) -> Result<i32, ParseIntError> {
     Ok(num * mul)
 }
 
-// fn rotate_dial(dial: i32, _rotate_by: i32) -> i32 {
-//     let mut res = dial + _rotate_by;
-//     res = res.rem_euclid(DIAL_VALUES);
-
-//     // if res > DIAL_MAX {
-//     //     return DIAL_MIN + (res - DIAL_MAX - 1);
-//     //     // return rotate_dial(res, i)
-//     // }
-
-//     // if res < DIAL_MIN {
-//     //     let dist = DIAL_MIN - res;
-//     //     return DIAL_MAX + 1 - dist.abs();
-//     // }
-
-//     return res;
-// }
-
 fn rotate_dial_rec(_dial: i32, rotate_by: i32, rotate_dir: i32) -> i32 {
     if rotate_by == 0 {
         return _dial;
     }
 
-    let dial = match _dial {
-        d if d > DIAL_MAX => DIAL_MIN,
-        d if d < DIAL_MIN => DIAL_MAX,
-        _ => _dial,
+    let dial = match rotate_dir {
+        0 => return _dial,
+        // positive
+        d if d > 0 => {
+            if _dial == DIAL_MAX {
+                DIAL_MIN
+            } else {
+                _dial + 1
+            }
+        }
+
+        // negative
+        d if d < 0 => {
+            if _dial == DIAL_MIN {
+                DIAL_MAX
+            } else {
+                _dial - 1
+            }
+        }
+
+        _ => return _dial,
     };
 
-    match rotate_dir {
-        0 => return dial,
-        d if d > 0 => return rotate_dial_rec(dial + 1, rotate_by - 1, 1),
-        d if d < 0 => return rotate_dial_rec(dial - 1, rotate_by - 1, -1),
-        _ => return dial,
-    }
+    return rotate_dial_rec(dial, rotate_by - 1, rotate_dir);
 }
 
 pub fn part_one() -> i32 {
@@ -102,12 +97,12 @@ pub fn part_one() -> i32 {
         if direction == 'L' {
             value *= -1;
         }
-        println!("\n======================");
-        println!("CURRENT = {current}");
+        // println!("\n======================");
+        // println!("CURRENT = {current}");
         current += value;
-        println!("CURRENT + {value} = {current}");
+        // println!("CURRENT + {value} = {current}");
         current = current.rem_euclid(100);
-        println!("CURRENT % 100 = {current}");
+        // println!("CURRENT % 100 = {current}");
         if current == 0 {
             counter_over_zeroes += 1;
         }
